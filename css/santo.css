@@ -259,9 +259,9 @@ body {
 }  
 
 
-.reciprocity-failure {
-  background: url(../assets/RF_white_upscaled.jpg) no-repeat fixed center center;
-  background-size: cover;
+/* Logo tile for the split showcase (video + stacked logos) */
+.reciprocity-failure-tile {
+  --tile-image: url(../assets/RF_white_upscaled.jpg);
 }
 
 .spirit-tales {
@@ -323,6 +323,79 @@ body {
   height: 100vh;
   position: sticky;
   /* top: 0; */
+}
+
+/* Split showcase: logo repeated in the left column, full-height video on the right.
+   Set the video's aspect ratio on the aside: style="--video-ratio: 640 / 1138;"
+   The video column is exactly as wide as the video at full height, so it is never
+   letterboxed; the logo column takes whatever width is left. Logo images should
+   sit on black so the tiles blend together. */
+.showcase-split {
+  display: flex;
+  background: #000;
+  overflow: hidden;
+  container-type: size; /* lets the rules below react to the panel's own shape */
+}
+
+.showcase-split-video {
+  display: block;
+  flex: 0 0 auto;
+  height: 100%;
+  width: auto;
+  aspect-ratio: var(--video-ratio, 9 / 16);
+  object-fit: cover;
+}
+
+.showcase-split-tiles {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-split-tile {
+  flex: 1 1 0;
+  background-color: #000;
+  background-image: var(--tile-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain; /* whole logo always visible; black fills the rest */
+}
+
+/* Colored logo: set --tint on the tile, e.g. style="--tint: #f553de;"
+   Layers, top to bottom: solid tint, logo, logo (over black), all multiplied.
+   Multiplying the logo by itself squares it (a gamma of 2): darks get much
+   darker while white highlights stay white, so the tint keeps its full
+   brightness on the edges. Remove one url layer for a flatter look. */
+.showcase-split-tile.tinted {
+  background-image:
+    linear-gradient(var(--tint), var(--tint)),
+    var(--tile-image),
+    var(--tile-image);
+  background-size: auto, contain, contain;
+  background-blend-mode: multiply, multiply, normal;
+}
+
+/* Narrow panel: drop the logos and let the video fill the whole panel,
+   cropping it slightly instead of adding black bars.
+   Raise 18/25 to drop the logos sooner, lower it to keep them longer. */
+@container (max-aspect-ratio: 18 / 25) {
+  .showcase-split-tiles {
+    display: none;
+  }
+
+  .showcase-split-video {
+    flex: 1 1 auto;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+/* Shown only where the side showcase is hidden (phones / narrow windows) */
+@media only screen and (min-width: 822px) {
+  .mobile-only {
+    display: none !important;
+  }
 }
 
 .case-description {
