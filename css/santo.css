@@ -475,6 +475,11 @@ video.fit {
   margin: 0 0 1em; /* Same margin as your .fit class */
 }
 
+/* Same gap below a button as the text leaves above it */
+.btn + .youtube-embed-container {
+  margin-top: 1em;
+}
+
 .youtube-embed-wrapper {
   position: relative;
   width: 100%;
