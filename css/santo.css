@@ -313,11 +313,6 @@ body {
   z-index: -1; /* Places video behind other content */
 }
 
-.no-tears {
-  background: url(../assets/no_tears_logo_upscaled.png) no-repeat scroll center top;
-  background-size: cover;
-}
-
 .showcase {
   grid-column: 1 / 8;
   height: 100vh;
@@ -378,8 +373,8 @@ body {
 
 /* Narrow panel: drop the logos and let the video fill the whole panel,
    cropping it slightly instead of adding black bars.
-   Raise 18/25 to drop the logos sooner, lower it to keep them longer. */
-@container (max-aspect-ratio: 18 / 25) {
+   Raise 4/5 to drop the logos sooner, lower it to keep them longer. */
+@container (max-aspect-ratio: 4 / 5) {
   .showcase-split-tiles {
     display: none;
   }
@@ -389,6 +384,15 @@ body {
     width: 100%;
     aspect-ratio: auto;
   }
+}
+
+/* No Tears: one full-height tile that fills its column and crops at the sides.
+   The eye and text sit slightly right of the artwork's middle, so it is nudged
+   left to keep them centered at any width. */
+.showcase-split-tile.no-tears-tile {
+  --tile-image: url(../assets/no_tears_logo_upscaled.png);
+  background-size: cover;
+  background-position: calc(50% - 1.4cqh) center;
 }
 
 /* Shown only where the side showcase is hidden (phones / narrow windows) */
