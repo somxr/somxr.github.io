@@ -255,7 +255,7 @@ body {
 .case-study {
   min-height:100vh;
   height: auto;
-  overflow: hidden;
+  overflow: clip; /* not hidden: that would stop the sticky .showcase from working */
 }  
 
 
@@ -265,17 +265,17 @@ body {
 }
 
 .spirit-tales {
-  background: url(../assets/DSF7232.jpg) no-repeat fixed center center;
+  background: url(../assets/DSF7232.jpg) no-repeat scroll center center;
   background-size: cover;
 }
 
 .nothing-holy {
-  background: url(../images/nothing_holy_render.png) no-repeat fixed center center;
+  background: url(../images/nothing_holy_render.png) no-repeat scroll center center;
   background-size: cover;
 }
 
 .palm-presence {
-  background: url(../images/palms_bts.png) no-repeat fixed left center;
+  background: url(../images/palms_bts.png) no-repeat scroll left center;
   background-size: cover;
 }
 
@@ -286,7 +286,7 @@ body {
 }
 
 .mono-no-aware {
-  background: url(../images/mono-no-aware.png) no-repeat fixed center center;
+  background: url(../images/mono-no-aware.png) no-repeat scroll center center;
   background-size: cover;
 }
 
@@ -296,7 +296,7 @@ body {
 }
 
 .ringo {
-  background: url(../images/ringo_cover.jpeg) no-repeat fixed left center;
+  background: url(../images/ringo_cover.jpeg) no-repeat scroll left center;
   background-size: cover;
 }
 
@@ -314,15 +314,15 @@ body {
 }
 
 .no-tears {
-  background: url(../assets/no_tears_logo_upscaled.png) no-repeat fixed center top;
+  background: url(../assets/no_tears_logo_upscaled.png) no-repeat scroll center top;
   background-size: cover;
 }
 
 .showcase {
   grid-column: 1 / 8;
   height: 100vh;
-  position: sticky;
-  /* top: 0; */
+  position: sticky; /* stays in view while the text column scrolls */
+  top: 0;
 }
 
 /* Split showcase: logo repeated in the left column, full-height video on the right.
