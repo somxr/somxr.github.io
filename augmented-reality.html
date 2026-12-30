@@ -8,7 +8,7 @@
 
     <link rel="stylesheet" href="https://use.typekit.net/vtb3udl.css">
     <link rel="stylesheet" href="https://use.typekit.net/vtb3udl.css">
-    <link rel="stylesheet" href="css/santo.css?v=20261230b">
+    <link rel="stylesheet" href="css/santo.css?v=20261230c">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -219,8 +219,9 @@
                             <div class="xbox-body" id="no-tears-makeup">
                                 <div class="xbox-inner">
                                     <p>Make up effects are mostly an exercise of delicate texturing and layering.</p>
-                                    <video class="fit" style="max-height: 70vh;" src="assets/no_tears_makeup_layers.mp4" autoplay loop muted
-                                        playsinline aria-label="Photoshop: makeup layers added one by one over the face texture"></video>
+                                    <!-- Speed: --layer-time is how long each layer shows (see .makeup-layers in css/santo.css) -->
+                                    <div class="makeup-layers" style="--layer-time: 0.3s;" role="img"
+                                        aria-label="Photoshop: makeup layers added one by one over the face texture"></div>
                                 </div>
                             </div>
                         </div>
