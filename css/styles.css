@@ -82,6 +82,8 @@ body {
 
 .menu-overlay.active {
     transform: translateY(0);
+    overflow-y: auto; /* Scroll if the menu is taller than the screen */
+    overscroll-behavior: contain;
 }
 
 /* Optional: Add a visual cue during peek */
@@ -102,6 +104,9 @@ body {
 .menu-content {
     padding: 2rem;
     /* Remove overflow-y and height since parent handles scrolling */
+    min-height: 100%;
+    display: flex;
+    flex-direction: column; /* Grid on top, footer note below it */
 }
 .menu-text {
     font-size: 1.5rem;
@@ -159,8 +164,6 @@ body {
 
 /* Hide footer-note by default and during peek */
 .menu-overlay .footer-note {
-    position: absolute;
-    z-index: 1001;
     opacity: 0;
     transition: opacity 0.3s ease 0.3s; /* Delay the fade in */
 }
@@ -187,6 +190,20 @@ body {
 /* #################################################################################################### */
 
 /* Landing page grid  */
+
+/* Home page: the grid fills the screen, with the footer note below it */
+.home-page {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+
+.home-page > .grid-wrapper,
+.menu-content > .grid-wrapper {
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 0; /* The parent handles the full height */
+}
 
 .grid-wrapper {
     min-height: 100svh; /* Uses actual screen height accounting for mobile UI */
@@ -261,11 +278,11 @@ body {
 	/* Create 12 columns with adjusted aspect ratio */
 	grid-template-columns: repeat(10, minmax(0, 1fr));
 	grid-template-rows: repeat(14, minmax(0, 1fr));
-	width: min(1250px, 60%); /* Maximum 1250px, but never wider than container */
-    height: min(900px, 70vh); /* Maximum 900px, but scales with viewport */
-    min-width: unset; /* Remove the fixed min-width */
-    aspect-ratio: 1.47 / 1; /* Maintain the original proportion (1100/750) */
-	/* or your preferred minimum */
+	/* The grid always keeps the same shape: as wide as 70% of the screen height allows,
+	   from 600px up to 1250px. It shrinks if there is less room beside the text. */
+	aspect-ratio: 1.47 / 1;
+	width: clamp(600px, calc(70vh * 1.47), 1250px);
+	height: auto; /* Follows the width */
 }
 
 .video-container {
@@ -276,13 +293,13 @@ body {
 	border-radius: 8px;
 	overflow: hidden;
 	transition: all 0.3s ease;
+	transform-origin: center bottom; /* Hover lift grows up from the bottom edge, so the tile never moves off the cursor */
 }
 
 .video-container:hover {
 	box-shadow: 0 0 30px rgba(0, 0, 0, 0.75);
-	transform: translateY(-5px) scale(101%);
-	/* transform: ; */
 	/* Slight lift */
+	transform: scale(1.015);
 }
 
 .video-container video {
@@ -394,6 +411,12 @@ body {
 	padding: 0;
 }
 
+/* Keep these titles on one line in the smaller tiles */
+.games-video .video-title-top,
+.video-title-bottom {
+	width: max-content;
+}
+
 /* Top gradient */
 .video-container.top-text::after {
 	content: '';
@@ -429,13 +452,9 @@ body {
 }
 
 .footer-note {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+    padding: 0 1rem 1.5rem;
     text-align: center;
     opacity: 0.8;
-    z-index: 9; /* Below the menu overlay which likely has a higher z-index */
 
 	line-height: 1.6;
 	font-weight: 300;
@@ -443,16 +462,10 @@ body {
 
 }
 
-/* Special handling for when it's in the menu overlay */
-.menu-overlay .footer-note {
-    position: absolute; /* Change to absolute within the overlay */
-    z-index: 1001; /* Ensure it's visible above overlay content */
-}
-
-
-
 /* Responsive Design */
-@media (max-width: 1400px) {
+
+/* Tablets: text stacked above the grid */
+@media (max-width: 1024px) {
 	.grid-wrapper {
 		flex-direction: column;
 		gap: clamp(10px, 2vw, 30px);
@@ -509,15 +522,10 @@ body {
 		order: 4;
 	}
 	.footer-note {
-        position: static; /* Remove fixed positioning */
-        transform: none; /* Remove transform */
-        left: auto; /* Remove left positioning */
-        bottom: auto; /* Remove bottom positioning */
         margin: 2rem auto; /* Add some spacing */
         width: 90%; /* Maintain width control */
     }
 	.menu-overlay .footer-note {
-        position: static;
         margin-top: auto; /* Push to bottom of flex container */
         padding-bottom: 2rem; /* Add some bottom padding */
     }

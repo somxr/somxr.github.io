@@ -111,16 +111,16 @@ if (menuTrigger) {
             this.chars = '10101!<>-_\\/[]{}—=+*^?#________';
             this.currentText = el.innerText;
             this.frameRequest = null;
+            this.stepTimeout = null;
         }
 
         setText(newText) {
-            // Cancel any ongoing animation
-            if (this.frameRequest) {
-                cancelAnimationFrame(this.frameRequest);
-            }
-
-            // If the text is already what we want, do nothing
+            // If the text is already what we want (or on its way there), do nothing
             if (this.currentText === newText) return Promise.resolve();
+
+            // Cancel any ongoing animation, so two never write over each other
+            cancelAnimationFrame(this.frameRequest);
+            clearTimeout(this.stepTimeout);
 
             this.currentText = newText;
             const length = Math.max(this.el.innerText.length, newText.length);
@@ -145,7 +145,7 @@ if (menuTrigger) {
 
                     if (step < steps) {
                         step++;
-                        setTimeout(() => {
+                        this.stepTimeout = setTimeout(() => {
                             this.frameRequest = requestAnimationFrame(update);
                         }, 50);
                     } else {
@@ -183,13 +183,37 @@ if (menuTrigger) {
         }
     };
 
+    // Keep an element as tall as its longest possible text, so the page doesn't jump
+    // when the text changes. Invisible copies of every text share one grid cell and
+    // set the height; the visible text sits on top. Returns the visible element.
+    const reserveTextSpace = (el, possibleTexts) => {
+        const visible = document.createElement('span');
+        visible.textContent = el.textContent;
+        Object.assign(visible.style, { position: 'absolute', inset: '0', overflowWrap: 'anywhere' });
+
+        const copies = possibleTexts.map(text => {
+            const copy = document.createElement('span');
+            copy.textContent = text;
+            copy.setAttribute('aria-hidden', 'true');
+            Object.assign(copy.style, { gridArea: '1 / 1', visibility: 'hidden' });
+            return copy;
+        });
+
+        Object.assign(el.style, { display: 'grid', position: 'relative', overflow: 'hidden' });
+        el.replaceChildren(visible, ...copies);
+        return visible;
+    };
+
     // Initialize scramblers
     const titleElement = document.querySelector('.side-content h2');
     const descriptionElement = document.querySelector('.side-content p');
 
     if (titleElement && descriptionElement) {
-        const titleScrambler = new TextScramble(titleElement);
-        const descriptionScrambler = new TextScramble(descriptionElement);
+        const allTexts = Object.values(texts);
+        const titleScrambler = new TextScramble(
+            reserveTextSpace(titleElement, allTexts.map(t => t.title)));
+        const descriptionScrambler = new TextScramble(
+            reserveTextSpace(descriptionElement, allTexts.map(t => t.description)));
 
         // Keep track of current hover state
         let currentlyHovered = 'default';
